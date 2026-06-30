@@ -1,0 +1,196 @@
+/* =============================================================================
+   DATA-VENDOR DESIGN SYSTEM — DESIGN TOKENS
+   -----------------------------------------------------------------------------
+   Pixel-faithful base extracted from financialdatasets.ai.
+   Identity-preserving: these are the brand's committed colors, captured from
+   the live site's compiled CSS + computed styles.
+
+   To re-skin for a new vendor, override ONLY the tokens in the
+   "PER-VENDOR BRAND OVERRIDES" block (see lib/site.config.ts + README).
+   Everything else inherits, so every site stays internally consistent.
+   ========================================================================== */
+
+:root {
+  /* ---- Core surfaces & ink (warm neutral) ---- */
+  --background: #f7f7f4;          /* warm off-white canvas */
+  --foreground: #26251e;          /* warm near-black ink */
+  --surface: #f2f1ed;             /* raised surface (cards, panels) */
+  --surface-foreground: #26251e;
+
+  --card: #f2f1ed;
+  --card-foreground: #26251e;
+  --popover: #f2f1ed;
+  --popover-foreground: #26251e;
+
+  --muted: #f2f1ed;
+  --muted-foreground: #26251e99;  /* 60% ink — for secondary text */
+  --secondary: #f2f1ed;
+  --secondary-foreground: #26251e99;
+  --accent-surface: #f2f1ed;      /* shadcn "accent" = hover surface tint */
+  --accent-surface-foreground: #26251e;
+
+  /* ---- Primary (ink) ---- */
+  --primary: #26251e;
+  --primary-foreground: #f7f7f4;
+
+  /* ---- Lines & fields ---- */
+  --border: #d4d4d4;
+  --border-strong: #26251e;       /* full-strength outline (button borders) */
+  --hairline: #00000014;          /* faint internal dividers */
+  --input: #e5e5e5;
+  --ring: #26251e;
+
+  /* ---- Brand accent (the ONE color) — teal ---- */
+  --accent: #1f8a65;              /* positive / current / brand pop */
+  --accent-foreground: #f7f7f4;
+  --accent-soft: #1f8a6566;       /* 40% — soft fills */
+
+  /* ---- Status ---- */
+  --positive: #1f8a65;
+  --negative: #dc2626;
+  --negative-foreground: #f7f7f4;
+  --info: #2383f4;
+  --warning: #d97706;
+
+  /* ---- Buttons (semantic, captured from live computed styles) ---- */
+  --btn-primary-bg: #14120b;          /* solid dark — slightly deeper than ink */
+  --btn-primary-bg-hover: #1b1913;
+  --btn-primary-text: #f7f7f4;
+  --btn-primary-border: transparent;
+
+  --btn-secondary-bg: #f7f7f4;        /* outline button */
+  --btn-secondary-bg-hover: #d7d6d5;
+  --btn-secondary-text: #26251e;
+  --btn-secondary-border: #26251e;
+
+  /* ---- Data-viz ramp (charts, heatmaps) ---- */
+  --chart-past: #26251e;          /* comparison / historical series (ink) */
+  --chart-present: #1f8a65;       /* current series (teal) */
+  --heatmap-empty: #dbdde1;
+  --heatmap-1: #1f8a6566;
+  --heatmap-2: #1f8a6599;
+  --heatmap-3: #1f8a65cc;
+  --heatmap-4: #1f8a65;
+  /* Categorical (OKLCH, matches source's tailwind data palette) */
+  --data-amber: oklch(76.9% 0.188 70.08);
+  --data-emerald: oklch(69.6% 0.17 162.48);
+  --data-blue: #2383f4;
+  --data-red: oklch(63.7% 0.237 25.331);
+  --data-yellow: oklch(79.5% 0.184 86.047);
+
+  /* ---- Radii ---- */
+  --radius: 0.625rem;                       /* 10px base */
+  --radius-sm: calc(var(--radius) - 4px);   /* 6px */
+  --radius-md: calc(var(--radius) - 2px);   /* 8px — buttons, inputs */
+  --radius-lg: var(--radius);               /* 10px */
+  --radius-xl: calc(var(--radius) + 4px);   /* 14px */
+  --radius-2xl: 1rem;                        /* 16px — demo panels */
+  --radius-full: 9999px;
+
+  /* ---- Shadows (subtle; this brand barely uses elevation) ---- */
+  --shadow-xs: 0 1px 2px -1px #0000001a, 0 1px 3px 0 #0000001a;
+  --shadow-sm: 0 1px 2px 0 #0000000d;
+  --shadow-md: 0 4px 12px -2px #0000001a;
+  --shadow-lg: 0 12px 32px -8px #00000026;
+
+  /* ---- Typography ---- */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji";
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace,
+    SFMono-Regular, Menlo, monospace;
+
+  --text-xs: 0.75rem;      /* 12px — mono labels, eyebrows, button text */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px — body */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.25rem;      /* 20px */
+  --text-2xl: 1.5rem;      /* 24px — section headings (h2/h3) */
+  --text-3xl: 1.875rem;    /* 30px */
+  --text-display: clamp(2.5rem, 1.6rem + 4vw, 3.75rem); /* 40 → 60px hero */
+
+  --leading-tight: 1.05;
+  --leading-snug: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+
+  --tracking-display: -0.025em;  /* -1.5px @ 60px */
+  --tracking-heading: -0.025em;  /* -0.6px @ 24px */
+  --tracking-label: 0.08em;      /* mono uppercase labels */
+
+  /* ---- Layout ---- */
+  --container: 72rem;        /* 1152px content max (6xl) */
+  --container-wide: 80rem;   /* 1280px (7xl) — nav / full-bleed */
+  --gutter: 1.5rem;          /* page side padding (mobile) */
+  --section-y: 4rem;         /* 64px vertical section rhythm */
+
+  /* ---- Motion ---- */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 0.15s;
+  --dur-base: 0.25s;
+  --dur-slow: 0.5s;
+
+  /* ---- Z-index scale ---- */
+  --z-dropdown: 1000;
+  --z-sticky: 1100;
+  --z-backdrop: 1200;
+  --z-modal: 1300;
+  --z-toast: 1400;
+  --z-tooltip: 1500;
+}
+
+/* =============================================================================
+   DARK THEME — captured from the source's .dark block
+   ========================================================================== */
+.dark {
+  --background: #14120b;
+  --foreground: #edecec;
+  --surface: #1b1913;
+  --surface-foreground: #edecec;
+
+  --card: #1b1913;
+  --card-foreground: #edecec;
+  --popover: #1b1913;
+  --popover-foreground: #edecec;
+
+  --muted: #1b1913;
+  --muted-foreground: #edecec99;
+  --secondary: #1b1913;
+  --secondary-foreground: #edecec99;
+  --accent-surface: #1b1913;
+  --accent-surface-foreground: #edecec;
+
+  --primary: #edecec;
+  --primary-foreground: #14120b;
+
+  --border: #33333380;
+  --border-strong: #edecec;
+  --hairline: #ffffff14;
+  --input: #2a2722;
+  --ring: #edecec;
+
+  --accent: #1f8a65;
+  --accent-foreground: #f7f7f4;
+  --accent-soft: #1f8a6566;
+
+  --negative: #f87171;
+  --negative-foreground: #14120b;
+
+  --btn-primary-bg: #f7f7f4;
+  --btn-primary-bg-hover: #f2f1ed;
+  --btn-primary-text: #14120b;
+  --btn-primary-border: transparent;
+
+  --btn-secondary-bg: transparent;
+  --btn-secondary-bg-hover: #26251e;
+  --btn-secondary-text: #edecec;
+  --btn-secondary-border: #edecec4d;
+
+  --chart-past: #6b6a60;
+  --chart-present: #1f8a65;
+  --heatmap-empty: #2a2722;
+
+  --shadow-xs: 0 1px 2px -1px #00000066, 0 1px 3px 0 #00000066;
+  --shadow-md: 0 4px 12px -2px #00000080;
+  --shadow-lg: 0 12px 32px -8px #000000b3;
+}
